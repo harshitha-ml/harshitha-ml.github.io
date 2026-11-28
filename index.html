@@ -453,7 +453,7 @@
 <button class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">Ask about me</button>
 <div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="Ask about Harshitha">
   <div class="chat-head">
-    <div><b>Ask about Harshitha</b><small>A simple assistant with answers from my CV</small></div>
+    <div><b>Ask about Harshitha</b><small>Semantic search over my CV with a Hugging Face model, in your browser</small></div>
     <button class="chat-close" id="chatClose" aria-label="Close">×</button>
   </div>
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
@@ -570,13 +570,29 @@
     if (flow) return step(t);
     var q = t.toLowerCase();
     if (/message|leave a note|write to/.test(q)) return startMessage();
+    if (/^(hi|hello|hey)\b/.test(q)) return handle("hello");
+    if (window.HCAI && HCAI.isReady()) return smartAnswer(t, q);
+    keywordAnswer(q);
+  });
+
+  function keywordAnswer(q) {
     for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(q)) return handle(KEYS[i][0]);
     bot(A.fallback);
-  });
+  }
+  // Semantic search with a Hugging Face embedding model (see assistant.js)
+  function smartAnswer(t, q) {
+    HCAI.ask(t).then(function (r) {
+      if (!r.text) return bot(A.fallback);
+      var d = document.createElement("div"); d.className = "msg bot"; d.textContent = r.text;
+      setTimeout(function () { log.appendChild(d); log.scrollTop = log.scrollHeight; }, 200);
+    }).catch(function () { keywordAnswer(q); });
+  }
+  function warmUp() { if (window.HCAI && !HCAI.isReady()) HCAI.load().catch(function () {}); }
 
   function setOpen(open) {
     panel.hidden = !open; toggle.setAttribute("aria-expanded", open);
     toggle.textContent = open ? "Close chat" : "Ask about me";
+    if (open) warmUp();
     if (open && !started) { started = true; add(A.hello, "bot", true); renderChips(); }
     if (open) input.focus();
   }
@@ -585,5 +601,6 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
 })();
 </script>
+<script type="module" src="assistant.js"></script>
 </body>
 </html>
