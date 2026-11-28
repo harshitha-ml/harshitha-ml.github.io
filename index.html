@@ -83,7 +83,7 @@
   .role { font-family: Inter, sans-serif; color: var(--muted); font-size: 0.98rem; margin: 0 0 18px; }
   .hero p { margin: 0 0 12px; }
   .photo {
-    width: 190px; height: 190px; border-radius: 50%; object-fit: cover;
+    width: 190px; height: auto; aspect-ratio: 1067 / 1600; border-radius: 8px; object-fit: contain; max-width: 100%;
     border: 1px solid var(--line); background: var(--chip);
   }
   .photo-fallback {
@@ -163,7 +163,7 @@
     main { padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
     .hero { grid-template-columns: 1fr; gap: 20px; }
     .contact-col { order: -1; }
-    .photo, .photo-fallback { width: 140px; height: 140px; margin: 0 auto; }
+    .photo { width: 150px; margin: 0 auto; } .photo-fallback { width: 140px; height: 140px; margin: 0 auto; }
     .photo-fallback { font-size: 2rem; }
     .contact-col .links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
     .hero h1 { font-size: 1.9rem; text-align: center; }
@@ -208,7 +208,7 @@
   </div>
 
   <div class="contact-col">
-    <img class="photo" src="https://github.com/harshitha-ml.png?size=400" alt="Photo of Harshitha Chollangi"
+    <img class="photo" src="picc.jpeg" alt="Photo of Harshitha Chollangi"
          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
     <div class="photo-fallback" aria-hidden="true">HC</div>
     <div class="links">
