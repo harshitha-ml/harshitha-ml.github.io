@@ -158,7 +158,62 @@
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
 
+  /* Contact form */
+  .contact-form { display: grid; gap: 12px; max-width: 560px; font-family: Inter, sans-serif; font-size: 0.92rem; }
+  .contact-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .contact-form label { display: grid; gap: 4px; color: var(--muted); font-size: 0.84rem; }
+  .contact-form input, .contact-form textarea, .chat-input input {
+    font: inherit; font-size: 0.95rem; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; width: 100%;
+  }
+  .contact-form textarea { min-height: 120px; resize: vertical; }
+  .contact-form input:focus, .contact-form textarea:focus, .chat-input input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .send-btn {
+    font: 600 0.9rem Inter, sans-serif; background: var(--accent); color: var(--bg);
+    border: 0; border-radius: 6px; padding: 10px 18px; cursor: pointer; width: fit-content;
+  }
+  .send-btn:disabled { opacity: 0.6; cursor: default; }
+  .form-status { font-size: 0.88rem; min-height: 1.3em; }
+  .form-status.ok { color: #2e7d4f; } .form-status.err { color: #c0392b; }
+  .hp { position: absolute; left: -9999px; }
+
+  /* Chat widget */
+  .chat-toggle {
+    position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+    font: 600 0.88rem Inter, sans-serif; background: var(--accent); color: var(--bg);
+    border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .chat-panel {
+    position: fixed; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+    width: min(360px, calc(100vw - 32px)); height: min(500px, calc(100vh - 120px));
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden;
+    font-family: Inter, sans-serif; font-size: 0.9rem;
+  }
+  .chat-panel[hidden] { display: none; }
+  .chat-head { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+  .chat-head b { font-weight: 600; }
+  .chat-head small { display: block; color: var(--faint); font-size: 0.76rem; }
+  .chat-close { background: none; border: 0; color: var(--muted); font-size: 1.3rem; cursor: pointer; line-height: 1; }
+  .chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 85%; padding: 8px 11px; border-radius: 10px; line-height: 1.45; white-space: pre-line; }
+  .msg.bot { background: var(--chip); color: var(--text); align-self: flex-start; border-bottom-left-radius: 3px; }
+  .msg.me { background: var(--accent); color: var(--bg); align-self: flex-end; border-bottom-right-radius: 3px; }
+  .msg a { color: var(--accent); text-decoration: underline; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
+  .chips button {
+    font: 500 0.8rem Inter, sans-serif; background: var(--bg); color: var(--chip-text);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer;
+  }
+  .chips button:hover { border-color: var(--accent); color: var(--accent); }
+  .chat-input { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line); }
+  .chat-input button { font: 600 0.85rem Inter, sans-serif; background: var(--accent); color: var(--bg); border: 0; border-radius: 6px; padding: 0 14px; cursor: pointer; }
+
   @media (max-width: 680px) {
+    .contact-form .two { grid-template-columns: 1fr; }
+    .chat-toggle { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+    .chat-panel { right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
     .topbar nav { display: none; }
     main { padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
     .hero { grid-template-columns: 1fr; gap: 20px; }
@@ -184,6 +239,7 @@
       <a href="#publications">Publications</a>
       <a href="#research">Research</a>
       <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
       <a href="cv.pdf">CV</a>
     </nav>
   </div>
@@ -203,7 +259,7 @@
     <p>I plan to apply for a PhD and hope to work in research and teaching.</p>
 
     <div class="open-note">
-      I am looking to contribute to research projects part-time. If your group works in these areas, please <a href="mailto:chollangi.harshitha@gmail.com">email me</a>.
+      I am looking to contribute to research projects part-time. If your group works in these areas, please <a href="#contact">send me a message</a> or <a href="mailto:chollangi.harshitha@gmail.com">email me</a>.
     </div>
   </div>
 
@@ -372,11 +428,162 @@
   </div>
 </section>
 
+<section id="contact">
+  <h2>Contact</h2>
+  <p>You can write to me at <a href="mailto:chollangi.harshitha@gmail.com">chollangi.harshitha@gmail.com</a> or send a message here.</p>
+  <form class="contact-form" id="contactForm" novalidate>
+    <div class="two">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>Message<textarea name="message" required></textarea></label>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+    <button class="send-btn" type="submit">Send message</button>
+    <div class="form-status" id="formStatus" role="status"></div>
+  </form>
+</section>
+
 <footer>
   <span>© 2026 Harshitha Chollangi</span>
   <span>Last updated November 2026</span>
 </footer>
 
 </main>
+
+<button class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatPanel">Ask about me</button>
+<div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="Ask about Harshitha">
+  <div class="chat-head">
+    <div><b>Ask about Harshitha</b><small>A simple assistant with answers from my CV</small></div>
+    <button class="chat-close" id="chatClose" aria-label="Close">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chips" id="chatChips"></div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" placeholder="Type a question…" autocomplete="off" aria-label="Your question">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  // Web3Forms access key (free, safe to be public). Get one at https://web3forms.com
+  var W3F_KEY = "2fa6f433-4d3a-4abe-aa03-71b1737ef766";
+  var EMAIL = "chollangi.harshitha@gmail.com";
+
+  function sendMessage(name, email, message) {
+    if (W3F_KEY.indexOf("YOUR_") === 0) return Promise.reject(new Error("not-configured"));
+    return fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: W3F_KEY, name: name, email: email, message: message,
+        subject: "New message from your website: " + name, from_name: "harshitha-ml.github.io"
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.success) throw new Error(d.message || "failed");
+    });
+  }
+  var validEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); };
+
+  // Contact form
+  var form = document.getElementById("contactForm"), status = document.getElementById("formStatus");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (form.elements.botcheck.checked) return;
+    var f = form.elements, n = f.name.value.trim(), em = f.email.value.trim(), m = f.message.value.trim();
+    if (!n || !validEmail(em) || !m) { status.className = "form-status err"; status.textContent = "Please fill in your name, a valid email and a message."; return; }
+    var btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Sending…"; status.textContent = "";
+    sendMessage(n, em, m).then(function () {
+      status.className = "form-status ok"; status.textContent = "Thank you, your message was sent. I will reply soon.";
+      form.reset();
+    }).catch(function () {
+      status.className = "form-status err"; status.textContent = "Sorry, the message could not be sent. Please email me at " + EMAIL + ".";
+    }).finally(function () { btn.disabled = false; btn.textContent = "Send message"; });
+  });
+
+  // Chat assistant
+  var A = {
+    about: "I'm Harshitha Chollangi. I have a Master's in Data Science from Western Michigan University and work as a developer at Kalamazoo Valley Community College. I plan to apply for a PhD and hope to work in research and teaching.",
+    research: "My research interests are LLM agents for data analysis, retrieval-augmented generation (RAG), data pipelines for machine learning, and trustworthy AI.",
+    experience: "Research: research scholar at IIIT Hyderabad (2022), on a campus IoT testbed for smart city research.\nWork: developer at Kalamazoo Valley Community College (Airflow ETL pipelines, WebFOCUS reports). Before that, ShrinQ Consulting (Moodle), Student IT Manager at WMU, and Tata Consultancy Services (data pipelines with PySpark, Airflow, Kafka and AWS).",
+    projects: "Some of my projects:\n• Chat with multiple PDFs using RAG (LangChain, Gemini, FAISS)\n• Detecting AI-generated text (95% test accuracy)\n• Building a GPT-style LLM from scratch in PyTorch\n• A PPO reinforcement learning game agent\n• Bayesian inference with MCMC\nAll are on <a href=\"https://github.com/harshitha-ml\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+    pubs: "I have a preprint on TechRxiv (2024): \"A Report on Data Science Project: Management, Strategy, and Key Deliverables\". <a href=\"https://doi.org/10.36227/techrxiv.173092369.97726669/v1\" target=\"_blank\" rel=\"noopener\">Read it here</a>.",
+    collab: "Yes, I am looking to contribute to research projects part-time, alongside my full-time job. If your group works on LLM agents, RAG or data systems for ML, I would be glad to hear from you. Choose \"Leave a message\" and I'll get back to you.",
+    skills: "Python, R, SQL, PyTorch, TensorFlow, scikit-learn, LangChain, LlamaIndex, FAISS, Apache Airflow, Spark, Kafka, and AWS, Azure and GCP.",
+    education: "M.S. in Data Science, Western Michigan University (2022–2024).\nB.Tech in Computer Science and Engineering, Jawaharlal Nehru Technological University, Hyderabad (2016–2020).",
+    cv: "You can download my CV <a href=\"cv.pdf\" target=\"_blank\">here</a>.",
+    contact: "You can email me at " + EMAIL + ", or choose \"Leave a message\" and I'll send it to my inbox.",
+    hello: "Hi! Ask me about my research, projects, experience or education, or leave me a message.",
+    fallback: "I'm a simple assistant and only know what's in my CV. Try one of the buttons below, or leave a message and I'll answer you myself."
+  };
+  var KEYS = [
+    ["collab", /collab|volunteer|join|work with|available|open to|hire|position|lab|group/],
+    ["pubs", /publi|paper|preprint|techrxiv/],
+    ["research", /research|interest|phd|focus|area|topic/],
+    ["projects", /project|github|built|portfolio|rag|llm/],
+    ["experience", /experience|job|work|kvcc|kalamazoo|iiit|tcs|employ|current/],
+    ["skills", /skill|tech|stack|language|tool|python/],
+    ["education", /educat|degree|master|bachelor|study|universit|school|wmu/],
+    ["cv", /cv|resume|résumé/],
+    ["contact", /contact|email|mail|reach/],
+    ["about", /who|about|yourself|introduc/],
+    ["hello", /^(hi|hello|hey)\b/]
+  ];
+  var CHIPS = [["Research interests","research"],["Projects","projects"],["Experience","experience"],["Publications","pubs"],["Open to collaborate?","collab"],["CV","cv"],["Leave a message","message"]];
+
+  var panel = document.getElementById("chatPanel"), toggle = document.getElementById("chatToggle"),
+      log = document.getElementById("chatLog"), chips = document.getElementById("chatChips"),
+      chatForm = document.getElementById("chatForm"), input = document.getElementById("chatText");
+  var started = false, flow = null, draft = {};
+
+  function add(text, who, html) {
+    var d = document.createElement("div"); d.className = "msg " + who;
+    if (html) d.innerHTML = text; else d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function bot(t) { setTimeout(function () { add(t, "bot", true); }, 250); }
+  function renderChips() {
+    chips.innerHTML = "";
+    if (flow) { var c = document.createElement("button"); c.textContent = "Cancel message"; c.onclick = function () { flow = null; draft = {}; input.placeholder = "Type a question…"; bot("No problem. What else would you like to know?"); renderChips(); }; chips.appendChild(c); return; }
+    CHIPS.forEach(function (c) { var b = document.createElement("button"); b.type = "button"; b.textContent = c[0]; b.onclick = function () { add(c[0], "me"); handle(c[1]); }; chips.appendChild(b); });
+  }
+  function startMessage() { flow = "name"; draft = {}; input.placeholder = "Your name"; bot("Sure! I'll send your message to Harshitha's inbox. What's your name?"); renderChips(); }
+  function handle(key) { if (key === "message") return startMessage(); bot(A[key]); }
+
+  function step(text) {
+    if (flow === "name") { draft.name = text; flow = "email"; input.placeholder = "Your email"; bot("Thanks, " + text.replace(/[<>&]/g, "") + ". What email should I reply to?"); }
+    else if (flow === "email") {
+      if (!validEmail(text)) { bot("That doesn't look like an email address. Could you check it?"); return; }
+      draft.email = text; flow = "message"; input.placeholder = "Your message"; bot("Great. What would you like to say?");
+    } else if (flow === "message") {
+      draft.message = text; flow = null; input.placeholder = "Type a question…"; renderChips(); bot("Sending…");
+      sendMessage(draft.name, draft.email, draft.message + "\n\n(sent from the website chat)").then(function () {
+        bot("Your message was sent. Thank you! I'll reply to " + draft.email.replace(/[<>&]/g, "") + " soon.");
+      }).catch(function () { bot("Sorry, it couldn't be sent right now. Please email me at " + EMAIL + "."); });
+    }
+  }
+
+  chatForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = input.value.trim(); if (!t) return;
+    add(t, "me"); input.value = "";
+    if (flow) return step(t);
+    var q = t.toLowerCase();
+    if (/message|leave a note|write to/.test(q)) return startMessage();
+    for (var i = 0; i < KEYS.length; i++) if (KEYS[i][1].test(q)) return handle(KEYS[i][0]);
+    bot(A.fallback);
+  });
+
+  function setOpen(open) {
+    panel.hidden = !open; toggle.setAttribute("aria-expanded", open);
+    toggle.textContent = open ? "Close chat" : "Ask about me";
+    if (open && !started) { started = true; add(A.hello, "bot", true); renderChips(); }
+    if (open) input.focus();
+  }
+  toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+  document.getElementById("chatClose").addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+})();
+</script>
 </body>
 </html>
