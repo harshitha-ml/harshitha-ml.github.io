@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshitha Chollangi</title>
+<meta name="description" content="Harshitha Chollangi: data scientist and prospective PhD student working on LLM agents for data analysis, retrieval-augmented generation, and data systems for machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #1d1f23;
+    --muted: #5f6670;
+    --faint: #8a919a;
+    --accent: #8c1d40;
+    --line: #e6e7ea;
+    --chip: #f4f4f6;
+    --chip-text: #3a3f46;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141518;
+      --text: #e7e8ea;
+      --muted: #a3a9b1;
+      --faint: #7d848d;
+      --accent: #e48aa7;
+      --line: #2a2d33;
+      --chip: #20232a;
+      --chip-text: #cfd3d8;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141518;
+    --text: #e7e8ea;
+    --muted: #a3a9b1;
+    --faint: #7d848d;
+    --accent: #e48aa7;
+    --line: #2a2d33;
+    --chip: #20232a;
+    --chip-text: #cfd3d8;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16.5px/1.65 "Source Serif 4", Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .topbar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(150%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 860px; margin: 0 auto; padding: 12px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-family: Inter, -apple-system, "Segoe UI", sans-serif; font-size: 0.88rem;
+  }
+  .topbar .brand { font-weight: 600; color: var(--text); }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .topbar nav a { color: var(--muted); }
+  .topbar nav a:hover { color: var(--accent); text-decoration: none; }
+
+  main {
+    max-width: 860px; margin: 0 auto; padding-block: 44px 72px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .hero > div { min-width: 0; }
+
+  .hero { display: grid; grid-template-columns: 1fr 190px; gap: 36px; align-items: start; }
+  .hero h1 { font-size: 2.35rem; line-height: 1.15; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.01em; }
+  .role { font-family: Inter, sans-serif; color: var(--muted); font-size: 0.98rem; margin: 0 0 18px; }
+  .hero p { margin: 0 0 12px; }
+  .photo {
+    width: 190px; height: 190px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--line); background: var(--chip);
+  }
+  .photo-fallback {
+    width: 190px; height: 190px; border-radius: 50%; display: none;
+    align-items: center; justify-content: center;
+    background: var(--chip); color: var(--muted); border: 1px solid var(--line);
+    font: 600 2.6rem Inter, sans-serif; letter-spacing: 0.04em;
+  }
+  .contact-col { text-align: center; }
+  .contact-col .links {
+    margin-top: 14px; display: flex; flex-direction: column; gap: 4px;
+    font-family: Inter, sans-serif; font-size: 0.9rem;
+  }
+  .open-note {
+    margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--accent);
+    background: var(--chip); border-radius: 0 6px 6px 0; font-size: 0.97rem;
+  }
+
+  section { margin-top: 52px; scroll-margin-top: 70px; }
+  h2 {
+    font-size: 1.45rem; margin: 0 0 18px; font-weight: 600;
+    padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+
+  .interests { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .interests li {
+    font-family: Inter, sans-serif; font-size: 0.86rem;
+    background: var(--chip); color: var(--chip-text); padding: 5px 12px; border-radius: 999px;
+  }
+
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 6px 0; }
+  .news .when { font-family: Inter, sans-serif; font-size: 0.86rem; color: var(--faint); padding-top: 2px; }
+
+  .pub { display: grid; grid-template-columns: 92px 1fr; gap: 14px; margin-bottom: 18px; }
+  .venue-badge {
+    font-family: Inter, sans-serif; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.03em;
+    background: var(--accent); color: var(--bg); text-align: center;
+    border-radius: 4px; padding: 4px 6px; height: fit-content; text-transform: uppercase;
+  }
+  .pub-title { font-weight: 600; }
+  .pub-authors { color: var(--muted); }
+  .pub-authors .me { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .pub-venue { font-style: italic; color: var(--muted); }
+  .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .btn {
+    font-family: Inter, sans-serif; font-size: 0.76rem; font-weight: 500;
+    border: 1px solid var(--line); color: var(--chip-text); padding: 2px 10px; border-radius: 4px;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  .entry { margin-bottom: 22px; }
+  .entry-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; }
+  .entry-title { font-weight: 600; }
+  .entry-org { color: var(--muted); }
+  .when-r { font-family: Inter, sans-serif; font-size: 0.86rem; color: var(--faint); white-space: nowrap; }
+  .entry ul { margin: 6px 0 0; padding-left: 20px; }
+  .entry li { margin: 3px 0; }
+
+  .project { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .project:last-child { border-bottom: 0; }
+  .project-title { font-weight: 600; }
+  .project p { margin: 4px 0 0; }
+  .stack { font-family: Inter, sans-serif; font-size: 0.8rem; color: var(--faint); margin-top: 4px; }
+
+  .compact .entry { margin-bottom: 12px; }
+  .compact .entry p { margin: 2px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+  footer {
+    margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-family: Inter, sans-serif; font-size: 0.82rem; color: var(--faint);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 680px) {
+    .topbar nav { display: none; }
+    main { padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .hero { grid-template-columns: 1fr; gap: 20px; }
+    .contact-col { order: -1; }
+    .photo, .photo-fallback { width: 140px; height: 140px; margin: 0 auto; }
+    .photo-fallback { font-size: 2rem; }
+    .contact-col .links { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+    .hero h1 { font-size: 1.9rem; text-align: center; }
+    .role { text-align: center; }
+    .news li, .pub { grid-template-columns: 1fr; gap: 2px; }
+    .venue-badge { width: fit-content; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Harshitha Chollangi</span>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+
+<section id="about" class="hero" style="margin-top:0">
+  <div>
+    <h1>Harshitha Chollangi</h1>
+    <p class="role">Data Scientist &amp; Developer · Prospective PhD Student · Kalamazoo, Michigan</p>
+
+    <p>I'm a data scientist and developer interested in making AI systems work <strong>reliably on real-world data</strong>. I hold an M.S. in Data Science from <a href="https://wmich.edu/">Western Michigan University</a>, and I currently build Apache Airflow ETL pipelines and institutional reporting systems at Kalamazoo Valley Community College.</p>
+
+    <p>My research interests center on <strong>LLM agents that automate data analysis</strong>, <strong>retrieval-augmented generation</strong> that hallucinates less, and the <strong>data infrastructure</strong> machine learning depends on. Earlier, I was a research scholar at <a href="https://www.iiit.ac.in/">IIIT Hyderabad</a>, working on data infrastructure for a campus-scale IoT smart-city testbed.</p>
+
+    <p>I plan to pursue a PhD and an academic career in research and teaching.</p>
+
+    <div class="open-note">
+      <strong>Open to research collaboration.</strong> I'm looking to contribute part-time to research on LLM agents, RAG or data systems for ML. Feel free to <a href="mailto:chollangi.harshitha@gmail.com">email me</a>.
+    </div>
+  </div>
+
+  <div class="contact-col">
+    <img class="photo" src="https://github.com/harshitha-ml.png?size=400" alt="Photo of Harshitha Chollangi"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+    <div class="photo-fallback" aria-hidden="true">HC</div>
+    <div class="links">
+      <a href="mailto:chollangi.harshitha@gmail.com">Email</a>
+      <a href="cv.pdf">CV (PDF)</a>
+      <a href="https://github.com/harshitha-ml">GitHub</a>
+      <a href="https://www.linkedin.com/in/chharshitha/">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <h2>Research Interests</h2>
+  <ul class="interests">
+    <li>LLM agents for data analysis</li>
+    <li>Retrieval-augmented generation</li>
+    <li>Hallucination reduction</li>
+    <li>Data pipelines &amp; systems for ML</li>
+    <li>Trustworthy AI</li>
+    <li>Probabilistic modeling</li>
+  </ul>
+</section>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><span class="when">Aug 2026</span><span>Joined Kalamazoo Valley Community College as a Developer, building Airflow-based ETL pipelines.</span></li>
+    <li><span class="when">Nov 2024</span><span>Preprint on the data science project lifecycle posted on <a href="https://doi.org/10.36227/techrxiv.173092369.97726669/v1">TechRxiv</a>.</span></li>
+    <li><span class="when">Apr 2024</span><span>Graduated with an M.S. in Data Science from Western Michigan University and received the WMU Celebration of Excellence award.</span></li>
+    <li><span class="when">Mar 2022</span><span>Started as a Research Scholar at IIIT Hyderabad.</span></li>
+  </ul>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <div class="pub">
+    <span class="venue-badge">Preprint</span>
+    <div>
+      <div class="pub-title">A Report on Data Science Project: Management, Strategy, and Key Deliverables</div>
+      <div class="pub-authors"><span class="me">Harshitha Chollangi</span>, Surya Sameer Vaddhiparthy, Suhas Vaddhiparthy</div>
+      <div class="pub-venue">TechRxiv, November 2024</div>
+      <div class="btns">
+        <a class="btn" href="https://doi.org/10.36227/techrxiv.173092369.97726669/v1">DOI</a>
+        <a class="btn" href="https://www.researchgate.net/publication/385609348_A_Report_on_Data_Science_Project_Management_Strategy_and_Key_Deliverables">ResearchGate</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Research Experience</h2>
+  <div class="entry">
+    <div class="entry-head">
+      <span><span class="entry-title">Research Scholar</span> · <span class="entry-org">International Institute of Information Technology (IIIT), Hyderabad</span></span>
+      <span class="when-r">Mar 2022 – Jul 2022</span>
+    </div>
+    <ul>
+      <li>Studied the architecture of the Living Lab, a campus-scale IoT testbed whose sensors feed a continuous data lake for smart-city research.</li>
+      <li>Contributed to the API layer of IUDX-RS (India Urban Data Exchange Resource Server) for real-time sensor data access and exchange.</li>
+      <li>Integrated OneM2M (OM2M) middleware so heterogeneous IoT devices and data streams could interoperate.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Selected Projects</h2>
+
+  <div class="project">
+    <div class="project-title">Multi-Document Conversational QA with RAG</div>
+    <p>A Streamlit app for multi-hop question answering across multiple PDF and TXT files, using adaptive sliding-window chunking and FAISS vector search.</p>
+    <div class="stack">Python · LangChain · Gemini Pro · FAISS · Streamlit</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/MultiPDFs_ChatApp_ProAI-Agent">Code</a></div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Detecting AI-Generated Text</div>
+    <p>A classifier that separates LLM-generated from human-written text, with an interactive dashboard of results.</p>
+    <div class="stack">Python · scikit-learn · Tableau</div>
+    <div class="btns">
+      <a class="btn" href="https://github.com/harshitha-ml/Data-Science-Project">Code</a>
+      <a class="btn" href="https://public.tableau.com/app/profile/harshitha.chollangi/viz/Book1_17112484031250/Dashboard3?publish=yes">Dashboard</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Building a GPT-Style LLM from Scratch</div>
+    <p>Worked through <em>Build a Large Language Model (From Scratch)</em>: implemented attention, a GPT-style model, pretraining, and classification and instruction finetuning.</p>
+    <div class="stack">Python · PyTorch</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/LLMs_From_Scratch">Code</a></div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Reinforcement Learning Game Agent</div>
+    <p>A PPO agent trained with Stable-Baselines3 to play a Connect Four-style game.</p>
+    <div class="stack">Python · Stable-Baselines3</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/Reinforcement_Game">Code</a></div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Bayesian Survival Modeling with MCMC</div>
+    <p>A probabilistic survival model fitted with Markov chain Monte Carlo, with posterior analysis and visualization.</p>
+    <div class="stack">Python · PyMC</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/Bayesian-Inference-with-Markov-Chain-Monte-Carlo-MCMC-">Code</a></div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Image Captioning with Attention</div>
+    <p>An encoder–decoder captioning model with an Inception V3 encoder and an attention-based RNN decoder.</p>
+    <div class="stack">Python · TensorFlow · Keras</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/ImageCaptioning">Code</a></div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Time-Series Forecasting on Cloud ETL Pipelines</div>
+    <p>LSTM forecasting models for forex data, built on ETL pipelines in Azure Databricks and Data Lake.</p>
+    <div class="stack">Python · LSTM · Azure Databricks</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/Forex_Prediction">Code</a></div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">Clinical Risk Prediction</div>
+    <p>Stroke and breast-cancer prediction models in R, with a Shiny app for interactive risk scoring.</p>
+    <div class="stack">R · XGBoost · Shiny</div>
+    <div class="btns">
+      <a class="btn" href="https://github.com/harshitha-ml/Stroke-Analysis">Stroke code</a>
+      <a class="btn" href="https://github.com/harshitha-ml/CS-5610-100_Breast_Cancer_Analysis">Breast cancer code</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="compact">
+  <h2>Professional Experience</h2>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">Developer</span> · <span class="entry-org">Kalamazoo Valley Community College</span></span><span class="when-r">Aug 2026 – Present</span></div>
+    <p>Apache Airflow DAGs for scheduled ETL jobs; on-demand WebFOCUS reports in SQL and HTML.</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">IT Developer / Systems Integrator</span> · <span class="entry-org">ShrinQ Consulting Group</span></span><span class="when-r">Jun 2025 – Apr 2026</span></div>
+    <p>Extended the Moodle learning platform and integrated it with external and internal systems.</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">Student IT Manager</span> · <span class="entry-org">Western Michigan University</span></span><span class="when-r">Aug 2022 – Apr 2024</span></div>
+    <p>Analyzed scheduling and operations data to improve room-booking workflows.</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">Assistant Systems Engineer</span> · <span class="entry-org">Tata Consultancy Services (client: Western Union)</span></span><span class="when-r">Apr 2021 – Aug 2022</span></div>
+    <p>Maintained data pipelines in PySpark, Airflow, Kafka and AWS supporting operations in 50+ countries.</p>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">Software Developer</span> · <span class="entry-org">Exposys Data Labs</span></span><span class="when-r">Dec 2020 – Jan 2021</span></div>
+    <p>Built a 40-language translator app in Java on Google Cloud.</p>
+  </div>
+</section>
+
+<section id="education" class="compact">
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">M.S. in Data Science</span> · <span class="entry-org">Western Michigan University</span></span><span class="when-r">2022 – 2024</span></div>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><span><span class="entry-title">B.Tech. in Computer Science and Engineering</span> · <span class="entry-org">Jawaharlal Nehru Technological University</span></span><span class="when-r">2016 – 2020</span></div>
+    <p>First Class with Distinction</p>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Harshitha Chollangi</span>
+  <span>Last updated November 2026</span>
+</footer>
+
+</main>
+</body>
+</html>
