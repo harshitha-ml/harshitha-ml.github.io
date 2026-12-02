@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harshitha Chollangi</title>
-<meta name="description" content="Harshitha Chollangi: data scientist and prospective PhD student working on LLM agents for data analysis, retrieval-augmented generation, and data systems for machine learning.">
+<meta name="description" content="Harshitha Chollangi: data scientist and prospective PhD student interested in multimodal learning and vision-language models, LLM agents, retrieval-augmented generation, and trustworthy AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -254,7 +254,7 @@
 
     <p>I have a Master's in Data Science from <a href="https://wmich.edu/">Western Michigan University</a>. I currently work as a developer at Kalamazoo Valley Community College, where I build Apache Airflow ETL pipelines and reporting systems.</p>
 
-    <p>I am interested in LLM agents for data analysis, retrieval-augmented generation, and data pipelines for machine learning. Before my Master's, I was a research scholar at <a href="https://www.iiit.ac.in/">IIIT Hyderabad</a>, where I worked on an IoT testbed for smart city research.</p>
+    <p>I am interested in multimodal learning and vision-language models, LLM agents and retrieval-augmented generation, and trustworthy AI. Before my Master's, I was a research scholar at <a href="https://www.iiit.ac.in/">IIIT Hyderabad</a>, where I worked on an IoT testbed for smart city research.</p>
 
     <p>I plan to apply for a PhD and hope to work in research and teaching.</p>
 
@@ -279,9 +279,9 @@
 <section id="interests">
   <h2>Research Interests</h2>
   <ul class="interests">
-    <li>LLM agents for data analysis</li>
+    <li>Multimodal learning and vision-language models</li>
+    <li>LLM agents</li>
     <li>Retrieval-augmented generation</li>
-    <li>Data pipelines for ML</li>
     <li>Trustworthy AI</li>
   </ul>
 </section>
@@ -339,6 +339,13 @@
   </div>
 
   <div class="project">
+    <div class="project-title">Image Captioning with Visual Attention</div>
+    <p>An encoder-decoder model that generates captions for images, trained on Flickr8k (8,000 images, 40,000 captions). A pretrained InceptionV3 encoder extracts image features, and a GRU decoder with Bahdanau attention focuses on different image regions as it generates each word.</p>
+    <div class="stack">TensorFlow, Keras, InceptionV3</div>
+    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/ImageCaptioning">GitHub</a></div>
+  </div>
+
+  <div class="project">
     <div class="project-title">Detecting AI-Generated Text</div>
     <p>A classifier that tells LLM-generated text from human-written text (95% accuracy on the test set), with a Tableau dashboard for the results.</p>
     <div class="stack">Python, scikit-learn, Tableau</div>
@@ -367,13 +374,6 @@
     <p>A survival model built in PyMC using Markov chain Monte Carlo sampling, with analysis of the posterior distributions.</p>
     <div class="stack">Python, PyMC</div>
     <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/Bayesian-Inference-with-Markov-Chain-Monte-Carlo-MCMC-">GitHub</a></div>
-  </div>
-
-  <div class="project">
-    <div class="project-title">Image Captioning</div>
-    <p>An image captioning model with an Inception V3 encoder and an attention-based RNN decoder.</p>
-    <div class="stack">TensorFlow, Keras</div>
-    <div class="btns"><a class="btn" href="https://github.com/harshitha-ml/ImageCaptioning">GitHub</a></div>
   </div>
 
   <div class="project">
@@ -504,11 +504,11 @@
   // Chat assistant
   var A = {
     about: "I'm Harshitha Chollangi. I have a Master's in Data Science from Western Michigan University and work as a developer at Kalamazoo Valley Community College. I plan to apply for a PhD and hope to work in research and teaching.",
-    research: "My research interests are LLM agents for data analysis, retrieval-augmented generation (RAG), data pipelines for machine learning, and trustworthy AI.",
+    research: "My research interests are multimodal learning and vision-language models, LLM agents and retrieval-augmented generation (RAG), and trustworthy AI.",
     experience: "Research: research scholar at IIIT Hyderabad (2022), on a campus IoT testbed for smart city research.\nWork: developer at Kalamazoo Valley Community College (Airflow ETL pipelines, WebFOCUS reports). Before that, ShrinQ Consulting (Moodle), Student IT Manager at WMU, and Tata Consultancy Services (data pipelines with PySpark, Airflow, Kafka and AWS).",
-    projects: "Some of my projects:\n• Chat with multiple PDFs using RAG (LangChain, Gemini, FAISS)\n• Detecting AI-generated text (95% test accuracy)\n• Building a GPT-style LLM from scratch in PyTorch\n• A PPO reinforcement learning game agent\n• Bayesian inference with MCMC\nAll are on <a href=\"https://github.com/harshitha-ml\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
+    projects: "Some of my projects:\n• Chat with multiple PDFs using RAG (LangChain, Gemini, FAISS)\n• Image captioning with visual attention (InceptionV3 + GRU decoder)\n• Detecting AI-generated text (95% test accuracy)\n• Building a GPT-style LLM from scratch in PyTorch\n• A PPO reinforcement learning game agent\n• Bayesian inference with MCMC\nAll are on <a href=\"https://github.com/harshitha-ml\" target=\"_blank\" rel=\"noopener\">GitHub</a>.",
     pubs: "I have a preprint on TechRxiv (2024): \"A Report on Data Science Project: Management, Strategy, and Key Deliverables\". <a href=\"https://doi.org/10.36227/techrxiv.173092369.97726669/v1\" target=\"_blank\" rel=\"noopener\">Read it here</a>.",
-    collab: "Yes, I am looking to contribute to research projects part-time, alongside my full-time job. If your group works on LLM agents, RAG or data systems for ML, I would be glad to hear from you. Choose \"Leave a message\" and I'll get back to you.",
+    collab: "Yes, I am looking to contribute to research projects part-time, alongside my full-time job. If your group works on vision-language models, LLM agents or RAG, I would be glad to hear from you. Choose \"Leave a message\" and I'll get back to you.",
     skills: "Python, R, SQL, PyTorch, TensorFlow, scikit-learn, LangChain, LlamaIndex, FAISS, Apache Airflow, Spark, Kafka, and AWS, Azure and GCP.",
     education: "M.S. in Data Science, Western Michigan University (2022–2024).\nB.Tech in Computer Science and Engineering, Jawaharlal Nehru Technological University, Hyderabad (2016–2020).",
     cv: "You can download my CV <a href=\"cv.pdf\" target=\"_blank\">here</a>.",
