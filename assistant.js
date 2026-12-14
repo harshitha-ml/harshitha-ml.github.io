@@ -15,8 +15,8 @@ const SECOND_MARGIN = 0.04; // also show the runner-up answer when it is almost 
 const KB = [
   { about: "who are you, introduction, about yourself, background, summary",
     answer: "I'm Harshitha Chollangi. I have a Master's in Data Science from Western Michigan University and work as a developer at Kalamazoo Valley Community College in Kalamazoo, Michigan. I plan to apply for a PhD and hope to work in research and teaching." },
-  { about: "research interests, research areas, what research topics, focus, field, LLM inference, speculative decoding, adaptive computation, uncertainty, reliability, agents, RAG, data analysis, multilingual",
-    answer: "My research interests are efficient and reliable LLM inference (speculative decoding, adaptive computation and uncertainty estimation), LLM agents and retrieval-augmented generation (RAG) for data analysis, and multilingual language models." },
+  { about: "research interests, research areas, what research topics, focus, field, LLM inference, speculative decoding, adaptive computation, uncertainty, reliability, trustworthy AI, agents, RAG, data systems, data analysis, multilingual NLP",
+    answer: "My research interests are efficient LLM inference (speculative decoding, adaptive computation), trustworthy AI (uncertainty estimation in language models), LLM agents and retrieval-augmented generation (RAG), AI for data systems, and multilingual NLP." },
   { about: "open to collaborate, volunteer, join research group or lab, contribute to research, availability, part-time",
     answer: "Yes. I'm looking to contribute to research projects part-time, alongside my full-time job, especially in groups working on LLM agents, RAG, or data systems for machine learning. You can leave me a message here or email chollangi.harshitha@gmail.com." },
   { about: "PhD plans, graduate school, future goals, career goal, professor, teaching",
